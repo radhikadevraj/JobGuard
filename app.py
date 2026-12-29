@@ -118,6 +118,7 @@ def home():
 
 @app.route('/predict', methods=['POST'])
 def predict():
+    print("PREDICT ROUTE STARTED", flush=True)
 
     job_description = request.form.get(
         'job_description', ''
