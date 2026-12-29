@@ -7,7 +7,10 @@ import cv2
 from faster_whisper import WhisperModel
 import os
 import tempfile
-pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
+if os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+else:
+    pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
 
 whisper_model = None
 app = Flask(__name__)
