@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOBGUARD | Fake Job Detection</title>
+        <style>
+        * {
+            box-sizing: border-box;
+        }
+
+       body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #d1fae5, #dbeafe);
+    color: #1e293b;
+}
+        header {
+    background: #101827;
+    color: white;
+    padding: 32px 15px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    color: #5eead4;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin: 10px 0 0;
+    font-size: 15px;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+      .container {
+    max-width: 760px;
+    margin: 45px auto;
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+        h1 {
+            color: #0f766e;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+       textarea {
+    width: 100%;
+    height: 200px;
+    padding: 16px;
+    border: 2px solid #0f766e;
+    border-radius: 12px;
+    background: #f8fffe;
+    color: #1e293b;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+        textarea:focus {
+            outline: none;
+            border: 2px solid #0f766e;
+        }
+
+       input[type="file"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 12px;
+    padding: 18px;
+    border: 2px dashed #99f6e4;
+    border-radius: 9px;
+    background: #f0fdfa;
+    color: #334155;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 9px 14px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #0f766e;
+    color: white;
+    cursor: pointer;
+}
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #115e59;
+    transform: translateY(-2px);
+}
+
+       .result-card {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 5px solid #0f766e;
+    border-radius: 12px;
+}
+
+.result-card h2 {
+    margin-top: 0;
+    color: #0f766e;
+    text-align: center;
+}
+
+.result-line {
+    margin: 12px 0;
+    padding: 12px;
+    background: white;
+    border-radius: 7px;
+    line-height: 1.5;
+}
+
+.result-card h3 {
+    color: #0f766e;
+    margin-bottom: 10px;
+}
+
+.warning-list {
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.warning-list li {
+    margin-bottom: 8px;
+}
+
+        .info {
+            margin-top: 30px;
+            padding: 18px;
+            background: #f1f5f9;
+            border-radius: 9px;
+        }
+
+        .info h3 {
+            color: #0f766e;
+        }
+
+        .info p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="logo">🛡 JOBGUARD</div>
+    <p>Smarter job searching. Safer career choices.</p>
+
+    <nav>
+        <a href="#top">Home</a>
+        <a href="#analyzer">Analyze Job</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="container">
+
+   <h1>Protect Yourself From Fake Job Offers</h1>
+
+<p class="subtitle">
+    JobGuard uses Machine Learning to analyze job postings,
+    identify suspicious signs, and help you make safer career decisions.
+</p>
+
+  <form id="analyzer" action="/predict" method="POST" enctype="multipart/form-data">
+
+   <h2>Analyze a Job Posting</h2>
+<p>Paste a job description or upload a screenshot to check for potential fraud.</p>
+
+<label for="job_description">Enter Job Description</label>
+    <textarea
+        id="job_description"
+        name="job_description"
+        placeholder="Paste the complete job description here..."
+    ></textarea>
+
+   <label for="job_image">Upload a job-posting screenshot (optional)</label>
+<input type="file" id="job_image" name="job_image" accept="image/*">
+<p class="upload-help">Supported formats: JPG, PNG and JPEG. Upload a clear screenshot for better text extraction.</p>
+    <label for="job_video">Upload a Job Advertisement Video (optional)</label>
+<input type="file" id="job_video" name="job_video" accept="video/mp4,video/webm,video/quicktime">
+
+<p class="upload-help">
+    Upload a short job advertisement video. JOBGUARD will analyze visible text and spoken audio.
+</p>
+
+<button type="submit">🔍 Analyze Job</button>
+
+</form>
+
+   {% if prediction %}
+<div class="result-card">
+
+    <h2>Analysis Result</h2>
+
+    <p class="result-line">
+        <strong>Prediction:</strong> {{ prediction }}
+    </p>
+
+    {% if confidence is defined %}
+    <p class="result-line">
+        <strong>Model Confidence:</strong> {{ confidence }}%
+    </p>
+    {% endif %}
+
+    {% if risk_level %}
+    <p class="result-line">
+        <strong>Risk Level:</strong> {{ risk_level }}
+    </p>
+    {% endif %}
+
+    {% if warning_signs %}
+    <h3>Fraud Warning Signs</h3>
+    <ul class="warning-list">
+        {% for warning in warning_signs %}
+        <li>{{ warning }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+</div>
+{% endif %}
+
+   <div class="info" id="about">
+        <h3>About JOBGUARD</h3>
+
+        <p>
+            JOBGUARD is a Machine Learning based system
+            designed to identify potentially fraudulent
+            job postings.
+        </p>
+
+        <p>
+            It uses TF-IDF feature extraction and
+            Logistic Regression to classify job descriptions
+            as Real or Fake.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Fake Job Detection System | CSE Mini Project | 2026
+    <br><br>
+    Machine Learning Based Application
+</footer>
+
+</body>
+</html>
