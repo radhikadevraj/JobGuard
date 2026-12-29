@@ -127,16 +127,16 @@ def predict():
     video_file = request.files.get('job_video')
 
     if image_file and image_file.filename:
-    try:
-        extracted_text = extract_text_from_image(image_file)
-        print("OCR TEXT:", extracted_text, flush=True)
-        job_description += " " + extracted_text
-    except Exception as e:
-        app.logger.exception("IMAGE OCR FAILED")
-        return render_template(
-            'index.html',
-            prediction=f"Image processing error: {str(e)}"
-        )
+        try:
+            extracted_text = extract_text_from_image(image_file)
+            print("OCR TEXT:", extracted_text, flush=True)
+            job_description += " " + extracted_text
+        except Exception as e:
+            app.logger.exception("IMAGE OCR FAILED")
+            return render_template(
+                'index.html',
+                prediction=f"Image processing error: {str(e)}"
+            )
 
     if video_file and video_file.filename:
         with tempfile.NamedTemporaryFile(
